@@ -19,22 +19,22 @@ When a paid "residential" proxy pool hits Cloudflare `403`, `429`, or 3-second t
 
 ```bash
 # Audit a proxy list with direct baseline comparison (credentials auto-redacted)
-npx proxy-bench proxies.txt --target https://example.com --runs 3
+npx proxy-bench-cli proxies.txt --target https://example.com --runs 3
 
 # Audit a single authenticated proxy and export a redacted Markdown report
-npx proxy-bench --proxy http://user:pass@proxy.example:8080 --target https://example.com --md
+npx proxy-bench-cli --proxy http://user:pass@proxy.example:8080 --target https://example.com --md
 
 # Direct baseline check only (no proxy)
-npx proxy-bench --direct --target https://example.com
+npx proxy-bench-cli --direct --target https://example.com
 
 # Instant offline datacenter vs residential ASN check
-npx proxy-bench --check-asn AS16509
+npx proxy-bench-cli --check-asn AS16509
 
 # Compare 6 proxy & unblocker providers offline for 50 GB/mo residential traffic
-npx proxy-bench --compare --type residential --gb 50
+npx proxy-bench-cli --compare --type residential --gb 50
 
 # Machine-readable JSON output (zero credential leakage)
-npx proxy-bench proxies.txt --json
+npx proxy-bench-cli proxies.txt --json
 ```
 
 Supported `proxies.txt` line formats (blank lines and `#` comments ignored; duplicates skipped automatically):
@@ -55,7 +55,7 @@ Add `proxy-bench` to your `mcp_config.json`, `.mcp.json`, or `~/.cursor/mcp.json
   "mcpServers": {
     "proxy-bench": {
       "command": "npx",
-      "args": ["-y", "proxy-bench", "--mcp"]
+      "args": ["-y", "proxy-bench-cli", "--mcp"]
     }
   }
 }

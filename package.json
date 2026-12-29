@@ -1,5 +1,5 @@
 {
-  "name": "proxy-bench",
+  "name": "proxy-bench-cli",
   "version": "0.1.0",
   "mcpName": "io.github.sands321/proxy-bench",
   "description": "Zero-dependency residential proxy purity checker, P50/P95/P99 speed benchmarker, WAF block attributor CLI and stdio MCP server.",
@@ -9,7 +9,7 @@
   "homepage": "https://clydetools.com/tools/proxy-speed-test/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sands321/proxy-bench.git"
+    "url": "git+https://github.com/sands321/proxy-bench.git"
   },
   "keywords": [
     "proxy",
@@ -24,7 +24,8 @@
     "cli"
   ],
   "bin": {
-    "proxy-bench": "./bin/proxy-bench.js"
+    "proxy-bench-cli": "bin/proxy-bench.js",
+    "proxy-bench": "bin/proxy-bench.js"
   },
   "exports": {
     ".": "./src/auditor.js",

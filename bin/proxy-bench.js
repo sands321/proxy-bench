@@ -23,13 +23,13 @@ function printHelp() {
   console.log(`proxy-bench v${pkg.version} — Residential Proxy Purity, Speed & WAF Block Audit CLI + MCP
 
 Usage:
-  npx proxy-bench <proxies.txt> [options]        Audit a proxy list (credentials always redacted)
-  npx proxy-bench --proxy <url> [options]        Audit a single HTTP/HTTPS proxy
-  npx proxy-bench --direct --target <url>        Run direct baseline probe without proxies
-  npx proxy-bench --check-asn <AS16509>          Offline datacenter vs residential ASN lookup
-  npx proxy-bench --check-ip <ip>                Classify IP via offline ASN DB + optional RDAP
-  npx proxy-bench --compare [--type residential] Compare 6 proxy/unblocker providers offline
-  npx proxy-bench --mcp                          Start zero-key stdio MCP server (or: npx proxy-bench mcp)
+  npx proxy-bench-cli <proxies.txt> [options]    Audit a proxy list (credentials always redacted)
+  npx proxy-bench-cli --proxy <url> [options]    Audit a single HTTP/HTTPS proxy
+  npx proxy-bench-cli --direct --target <url>    Run direct baseline probe without proxies
+  npx proxy-bench-cli --check-asn <AS16509>      Offline datacenter vs residential ASN lookup
+  npx proxy-bench-cli --check-ip <ip>            Classify IP via offline ASN DB + optional RDAP
+  npx proxy-bench-cli --compare [--type res]     Compare 6 proxy/unblocker providers offline
+  npx proxy-bench-cli --mcp                      Start zero-key stdio MCP server (or: mcp)
 
 Options:
   --proxy <entry>       Single proxy (http(s)://[user:pass@]host:port or host:port[:user:pass])

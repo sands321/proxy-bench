@@ -332,7 +332,7 @@ function renderSanitizer() {
   const safeTarget = sanitizeShellTarget(document.getElementById('targetInput').value);
   const runs = Math.max(1, Math.min(10, Number(document.getElementById('runsInput').value) || 3));
   document.getElementById('cliOutput').textContent =
-    `npx proxy-bench proxies.txt --target '${safeTarget}' --runs ${runs} --direct`;
+    `npx proxy-bench-cli proxies.txt --target '${safeTarget}' --runs ${runs} --direct`;
 }
 
 function classifySingleEntry(line) {
@@ -354,7 +354,7 @@ function classifySingleEntry(line) {
   if (RES_PATTERNS.test(s)) {
     return { input: s, cls: 'res', label: 'Consumer ISP (Medium)', detail: 'Organization name matches residential broadband/mobile ISP' };
   }
-  return { input: s, cls: 'unk', label: 'Unverified ASN / Org', detail: 'Not in curated table — verify live with npx proxy-bench --check-ip' };
+  return { input: s, cls: 'unk', label: 'Unverified ASN / Org', detail: 'Not in curated table — verify live with npx proxy-bench-cli --check-ip' };
 }
 
 function renderPurityInspector() {
@@ -467,7 +467,7 @@ function renderMcpSnippet() {
   const btn = document.getElementById('btnCopyMcp');
   if (state.mcpTab === 'codex') {
     btn.textContent = 'Copy TOML';
-    pre.textContent = `[mcp_servers.proxy-bench]\ncommand = "npx"\nargs = ["-y", "proxy-bench", "--mcp"]`;
+    pre.textContent = `[mcp_servers.proxy-bench]\ncommand = "npx"\nargs = ["-y", "proxy-bench-cli", "--mcp"]`;
   } else {
     btn.textContent = 'Copy JSON';
     pre.textContent = JSON.stringify(
@@ -475,7 +475,7 @@ function renderMcpSnippet() {
         mcpServers: {
           'proxy-bench': {
             command: 'npx',
-            args: ['-y', 'proxy-bench', '--mcp'],
+            args: ['-y', 'proxy-bench-cli', '--mcp'],
           },
         },
       },
