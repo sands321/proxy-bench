@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proxy Speed Test, Purity Checker &amp; Cost Calculator | Clyde Labs</title>
+  <meta name="description" content="Free browser-local proxy list sanitizer, datacenter vs residential ASN purity checker, header leak inspector, and 6-provider residential proxy cost calculator.">
+  <link rel="canonical" href="https://clydetools.com/tools/proxy-speed-test/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Proxy Speed Test, Purity Checker &amp; Cost Calculator | proxy-bench">
+  <meta property="og:description" content="Sanitize proxy credentials locally, detect datacenter ASNs &amp; X-Forwarded-For leaks, and compare residential proxy pricing across 6 providers.">
+  <meta property="og:url" content="https://clydetools.com/tools/proxy-speed-test/">
+  <meta property="og:image" content="https://clydetools.com/tools/proxy-speed-test/og-proxy-bench.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "proxy-bench — Proxy Purity Checker & Bandwidth Cost Calculator",
+    "url": "https://clydetools.com/tools/proxy-speed-test/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "100% browser-local proxy list sanitizer, datacenter vs residential ASN classifier, transparent header leak checker, and 6-provider proxy bandwidth cost calculator."
+  }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="https://clydetools.com/">Clyde Labs</a>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="https://github.com/sands321/proxy-bench" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+        <a href="https://clydetools.com/tools/web-scraping-api/">Scraping APIs</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">100% Browser-Local &middot; Zero Proxy Uploads &middot; MIT CLI + MCP</div>
+        <h1>Proxy Purity Checker, Sanitizer &amp; Cost Calculator</h1>
+        <p class="lead">
+          Paste a proxy list to mask credentials safely, flag fake-residential datacenter ASNs &amp; header leaks offline, and compare real monthly bandwidth cost across 6 providers. Run real HTTP/HTTPS <code>CONNECT</code> speed &amp; WAF benchmarks locally with <code>npx proxy-bench</code>.
+        </p>
+        <div class="cli-pill">
+          <code id="heroCli">npx proxy-bench proxies.txt <span class="nowrap">--target</span> https://example.com <span class="nowrap">--runs</span> 3</code>
+          <button type="button" class="btn-ghost" id="btnCopyHeroCli">Copy CLI</button>
+        </div>
+      </section>
+
+      <!-- SECTION 1: BULK PROXY LIST PARSER & CREDENTIAL SANITIZER -->
+      <section class="card" aria-labelledby="secSanitizer">
+        <div class="card-head">
+          <div>
+            <h2 id="secSanitizer">1. Proxy List Parser &amp; Credential Sanitizer</h2>
+            <p class="sub">Supports <code>http(s)://user:pass@host:port</code>, <code>user:pass@host:port</code>, <code>host:port</code>, and <code>host:port:user:pass</code>. Runs 100% locally in memory — credentials never leave your browser.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" id="btnLoadSampleProxies">Load Sample</button>
+            <button type="button" class="btn-ghost" id="btnClearProxies">Clear</button>
+          </div>
+        </div>
+
+        <textarea id="proxyInput" class="code-input" rows="7" spellcheck="false" aria-label="Paste proxy list" placeholder="http://user:pass@gate.example.net:8000&#10;proxy-eu.example.net:3128:acct:secret&#10;93.184.216.34:8080"></textarea>
+
+        <div class="inline-controls">
+          <div class="field">
+            <label for="targetInput">Benchmark Target URL (for CLI command)</label>
+            <input id="targetInput" type="text" value="https://example.com" spellcheck="false">
+          </div>
+          <div class="field narrow">
+            <label for="runsInput">Runs / Proxy</label>
+            <input id="runsInput" type="number" min="1" max="10" value="3">
+          </div>
+        </div>
+
+        <div class="kpi-strip" id="parserKpis">
+          <div class="kpi"><span class="kpi-v" id="kpiValid">0</span><span class="kpi-l">Valid Proxies</span></div>
+          <div class="kpi"><span class="kpi-v" id="kpiAuth">0</span><span class="kpi-l">Auth Masked</span></div>
+          <div class="kpi"><span class="kpi-v" id="kpiDup">0</span><span class="kpi-l">Duplicates</span></div>
+          <div class="kpi"><span class="kpi-v" id="kpiInvalid">0</span><span class="kpi-l">Invalid / Blocked</span></div>
+        </div>
+
+        <div class="output-block">
+          <div class="output-head">
+            <span>Redacted Output (Safe for Slack / GitHub Issues)</span>
+            <button type="button" class="btn-secondary" id="btnCopyRedacted">Copy Redacted List</button>
+          </div>
+          <pre id="redactedOutput" class="code-out"></pre>
+        </div>
+
+        <div class="output-block">
+          <div class="output-head">
+            <span>Generated Local CLI Command</span>
+            <button type="button" class="btn-secondary" id="btnCopyGenCli">Copy Command</button>
+          </div>
+          <pre id="cliOutput" class="code-out"></pre>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ASN PURITY & HEADER LEAK INSPECTOR -->
+      <section class="card" aria-labelledby="secPurity">
+        <div class="card-head">
+          <div>
+            <h2 id="secPurity">2. Datacenter vs Residential ASN &amp; Header Leak Inspector</h2>
+            <p class="sub">Spot cloud/hosting ASNs disguised as residential proxies and inspect echoed headers for <code>X-Forwarded-For</code> / <code>Via</code> leaks.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" aria-label="ASN inspection presets">
+          <button type="button" class="preset-chip" data-asn-preset="aws">AWS Datacenter (AS16509)</button>
+          <button type="button" class="preset-chip" data-asn-preset="hetzner">Hetzner Hosting (AS24940)</button>
+          <button type="button" class="preset-chip" data-asn-preset="comcast">Comcast Residential (AS7922)</button>
+          <button type="button" class="preset-chip" data-asn-preset="leak">Transparent Header Leak</button>
+        </div>
+
+        <div class="two-grid">
+          <div class="field">
+            <label for="asnBatchInput">ASN / Organization Lines (one per line)</label>
+            <textarea id="asnBatchInput" class="code-input" rows="4" spellcheck="false" placeholder="AS16509&#10;AS7922&#10;Hetzner Online GmbH"></textarea>
+          </div>
+          <div class="field">
+            <label for="headerLeakInput">Echoed Request Headers (optional leak check)</label>
+            <textarea id="headerLeakInput" class="code-input" rows="4" spellcheck="false" placeholder="User-Agent: Mozilla/5.0&#10;X-Forwarded-For: 198.51.100.42&#10;Via: 1.1 squid-node"></textarea>
+          </div>
+        </div>
+
+        <div id="asnResults" class="asn-results"></div>
+        <div id="leakVerdict" class="verdict-box"></div>
+      </section>
+
+      <!-- SECTION 3: 6-PROVIDER MONTHLY COST CALCULATOR -->
+      <section class="card" aria-labelledby="secCost">
+        <div class="card-head">
+          <div>
+            <h2 id="secCost">3. Monthly Proxy &amp; Unblocker Bandwidth Cost Calculator</h2>
+            <p class="sub">Compare effective monthly USD spend including plan minimums across 6 proxy and unblocker providers.</p>
+          </div>
+        </div>
+
+        <div class="tier-tabs" role="tablist" aria-label="Proxy tier">
+          <button type="button" class="tier-btn active" data-tier="residential">Residential (/GB)</button>
+          <button type="button" class="tier-btn" data-tier="isp">Static ISP (/GB)</button>
+          <button type="button" class="tier-btn" data-tier="datacenter">Datacenter (/GB)</button>
+          <button type="button" class="tier-btn" data-tier="unlocker">Web Unlocker (/1K)</button>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <label for="volumeSlider" id="volumeLabel">Monthly Bandwidth Volume</label>
+            <strong id="volumeReadout">25 GB / mo</strong>
+          </div>
+          <input id="volumeSlider" type="range" min="1" max="500" step="1" value="25">
+          <div class="slider-scale"><span>1</span><span>100</span><span>250</span><span>500</span></div>
+        </div>
+
+        <div class="disclosure-box">
+          <strong>FTC Affiliate Disclosure:</strong> Links marked <code>Partner pricing (affiliate)</code> (ScraperAPI, Apify) are affiliate links that help fund ongoing maintenance of open-source <code>proxy-bench</code> at zero extra cost to you. Webshare, Bright Data, Oxylabs, and IPRoyal link to standard official pricing pages. Cost math and sorting are strictly objective.
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">Swipe table horizontally to compare all columns &rarr;</div>
+        <div class="table-scroll">
+          <table class="cost-table">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Unit Rate</th>
+                <th>Min/mo</th>
+                <th>Est. Monthly</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="costTableBody"></tbody>
+          </table>
+        </div>
+        <p class="footnote">Published list-price estimates in USD; verify current enterprise tiers directly on each provider's website.</p>
+      </section>
+
+      <!-- SECTION 4: ZERO-KEY MCP CONFIG -->
+      <section class="card" aria-labelledby="secMcp">
+        <div class="card-head">
+          <div>
+            <h2 id="secMcp">4. Zero-Key MCP Server Setup</h2>
+            <p class="sub">Let Claude Code, Cursor, or Codex audit proxies, check ASN purity, and diagnose 403/429 blocks directly over stdio.</p>
+          </div>
+          <button type="button" class="btn-secondary" id="btnCopyMcp">Copy JSON</button>
+        </div>
+
+        <div class="tier-tabs" role="tablist" aria-label="MCP host format">
+          <button type="button" class="tier-btn active" data-mcp-tab="cursor">Cursor / Claude</button>
+          <button type="button" class="tier-btn" data-mcp-tab="codex">Codex (TOML)</button>
+        </div>
+
+        <pre id="mcpSnippet" class="code-out"></pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>MIT Open Source &middot; Zero Telemetry &middot; Built by Clyde Labs</span>
+      <span>
+        <a href="https://github.com/sands321/proxy-bench" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+        <a href="mailto:support@clydetools.com">Contact</a>
+      </span>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

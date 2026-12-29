@@ -1,0 +1,54 @@
+{
+  "name": "proxy-bench",
+  "version": "0.1.0",
+  "mcpName": "io.github.sands321/proxy-bench",
+  "description": "Zero-dependency residential proxy purity checker, P50/P95/P99 speed benchmarker, WAF block attributor CLI and stdio MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Clyde Labs <hello@clydetools.com>",
+  "homepage": "https://clydetools.com/tools/proxy-speed-test/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sands321/proxy-bench.git"
+  },
+  "keywords": [
+    "proxy",
+    "proxy-checker",
+    "proxy-benchmark",
+    "residential-proxy",
+    "proxy-tester",
+    "web-scraping",
+    "cloudflare",
+    "mcp",
+    "mcp-server",
+    "cli"
+  ],
+  "bin": {
+    "proxy-bench": "./bin/proxy-bench.js"
+  },
+  "exports": {
+    ".": "./src/auditor.js",
+    "./parser": "./src/parser.js",
+    "./asn": "./src/asn-db.js",
+    "./providers": "./src/providers.js",
+    "./ssrf": "./src/ssrf.js",
+    "./mcp": "./src/mcp.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "SPONSORS.md"
+  ],
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "start": "node bin/proxy-bench.js",
+    "mcp": "node bin/proxy-bench.js --mcp",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/web-proxy-tool.spec.mjs && node tests/e2e/qa_boundary.spec.mjs",
+    "test": "npm run test:unit && npm run test:e2e"
+  }
+}

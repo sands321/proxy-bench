@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sands321/proxy-bench",
+  "title": "proxy-bench",
+  "description": "Zero-dependency residential proxy purity checker, speed benchmarker & WAF block diagnostic MCP server.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/sands321/proxy-bench",
+    "source": "github"
+  },
+  "websiteUrl": "https://clydetools.com/tools/proxy-speed-test/",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "proxy-bench",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "--mcp",
+          "description": "Start proxy-bench in stdio MCP server mode"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
